@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimated Final Mark | Canadian Grade Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Estimated Final Mark</h1>
+            <p class="subtitle">Calculate your weighted average and final exam target</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Section 1: Weighted Average Calculator -->
+            <section class="calculator-section" id="weighted-average-section">
+                <h2 class="section-title">Weighted Average Calculator</h2>
+                
+                <div class="formula-display" id="weighted-formula">
+                    <p>Formula: <span id="katex-formula"></span></p>
+                </div>
+
+                <form class="assignment-form" id="assignment-form">
+                    <div class="form-row">
+                        <input type="text" id="assignment-name" placeholder="Assignment name" required>
+                        <input type="number" id="mark-achieved" placeholder="Mark (%)" min="0" max="100" step="0.1" required>
+                        <input type="number" id="weight" placeholder="Weight (%)" min="0" max="100" step="0.1" required>
+                        <button type="submit" class="add-btn">Add</button>
+                    </div>
+                </form>
+
+                <div class="assignments-list" id="assignments-list">
+                    <p class="empty-message">No assignments added yet</p>
+                </div>
+
+                <div class="result-display" id="average-result">
+                    <h3>Your Current Average: <span class="result-value" id="current-average">0%</span></h3>
+                </div>
+            </section>
+
+            <!-- Section 2: Final Exam Target Calculator -->
+            <section class="calculator-section" id="final-exam-section">
+                <h2 class="section-title">Final Exam Target Calculator</h2>
+                
+                <div class="formula-display" id="exam-formula">
+                    <p>Formula: <span id="katex-exam-formula"></span></p>
+                </div>
+
+                <form class="exam-form" id="exam-form">
+                    <div class="form-row">
+                        <input type="number" id="current-average-input" placeholder="Current average (%)" min="0" max="100" step="0.1" required>
+                        <input type="number" id="target-grade" placeholder="Target final grade (%)" min="0" max="100" step="0.1" required>
+                        <input type="number" id="final-exam-weight" placeholder="Final exam weight (%)" min="0" max="100" step="0.1" required>
+                        <button type="submit" class="calculate-btn">Calculate</button>
+                    </div>
+                </form>
+
+                <div class="result-display" id="exam-result">
+                    <h3>Required Final Exam Score: <span class="result-value" id="required-score">0%</span></h3>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
